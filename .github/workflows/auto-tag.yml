@@ -2,7 +2,7 @@ name: Auto tag
 
 on:
   push:
-    branches: ['release/**']
+    branches: [main, 'release/**']
 
 permissions: {}
 
