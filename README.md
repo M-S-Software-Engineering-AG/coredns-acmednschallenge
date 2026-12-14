@@ -321,3 +321,14 @@ issuance fails. Then rebuild with `go generate && go build`, or `make`.
    CoreDNS — no `/etc/hosts` entries needed.
 8. Run `coredns -conf <path_to_Corefile>`. A certificate for `example.org` should appear under
    `/tmp/coredns-certs/certs` within a few seconds.
+
+## Releases
+
+Every push to `main` that changes the plugin source or `deps.ini` is tagged automatically with the next patch
+version of the current line (e.g. `v2.4.0` → `v2.4.1`), and the tag publishes a GitHub release with an SBOM.
+Dependency updates from Renovate land on `main`, so they ship without manual steps.
+
+* **New minor/major line** (e.g. a breaking dependency major): merge to `main`, then tag `v2.N.0` by hand;
+  auto-tag continues with `v2.N.x`.
+* **LTS lines** live on `release/X.Y` branches (currently `release/2.3`). They only receive security updates and
+  are tagged `vX.Y.*` on push. Create one from the line's last tag when it needs fixes after `main` has moved on.
